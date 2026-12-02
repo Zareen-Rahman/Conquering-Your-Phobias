@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>Fear Conquerer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell landing" id="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Fear Conquerer home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16 27.5V16m0 0c-5.8 0-10.5-4.7-10.5-10.5C11.3 5.5 16 10.2 16 16Zm0 0c5.8 0 10.5-4.7 10.5-10.5C20.7 5.5 16 10.2 16 16Zm0 0c-5.2 0-9.5 4.2-9.5 9.5m9.5-9.5c5.2 0 9.5 4.2 9.5 9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span>Fear Conquerer</span>
+        </a>
+        <div class="top-actions">
+          <span class="streak"><span aria-hidden="true">✦</span> 3 day streak</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-label">Dark mode</span>
+          </button>
+          <button class="profile-button" type="button" aria-label="Open profile">M</button>
+        </div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="eyebrow">YOUR SAFE SPACE</div>
+        <h1>What are you afraid of?</h1>
+        <p class="hero-copy">Take it at your own pace. We’ll make it feel a little less scary.</p>
+
+        <form class="search-wrap" id="fear-form">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="fear-input">Your phobia</label>
+          <input id="fear-input" type="text" placeholder="Try “spiders” or “heights”" autocomplete="off" />
+          <button class="go-button" type="submit" aria-label="Explore this fear">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <div class="suggestions" aria-label="Popular fears">
+          <button type="button" data-fear="spiders"><span>🕷️</span> Spiders</button>
+          <button type="button" data-fear="heights"><span>↥</span> Heights</button>
+          <button type="button" data-fear="needles"><span>✚</span> Needles</button>
+          <button type="button" data-fear="flying"><span>✈</span> Flying</button>
+        </div>
+      </section>
+
+      <section class="loading-screen" id="loading-screen" hidden aria-live="polite" aria-busy="true">
+        <div class="loading-content">
+          <div class="loading-orbit" aria-hidden="true"><span></span></div>
+          <div class="eyebrow">MAKING A GENTLE START</div>
+          <h1>Preparing your scene</h1>
+          <p>We’ll take this one moment at a time.</p>
+        </div>
+      </section>
+
+      <section class="experience" id="experience" aria-live="polite" hidden>
+        <div class="fear-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="eyebrow dark">A LITTLE CLOSER</div>
+              <h2 id="fear-title">Meet your spider</h2>
+            </div>
+            <div class="panel-actions">
+              <a class="home-button" href="./" aria-label="Back to home">
+                <span aria-hidden="true">←</span> Home
+              </a>
+              <button class="sound-button" type="button" id="sound-button" aria-label="Toggle gentle sounds">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="sound-waves" d="M16 9c1.5 1.7 1.5 4.3 0 6M19 7c2.8 2.8 2.8 7.2 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="interaction-stage" id="interaction-stage">
+            <div class="float-dot dot-one"></div>
+            <div class="float-dot dot-two"></div>
+            <div class="float-dot dot-three"></div>
+            <div class="fear-art" id="fear-art" role="img" aria-label="Fear illustration"></div>
+          </div>
+          <template id="art-spiders">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <defs>
+                  <linearGradient id="spider-shell" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#90a990" />
+                    <stop offset="1" stop-color="#647e6b" />
+                  </linearGradient>
+                  <linearGradient id="spider-head" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#829982" />
+                    <stop offset="1" stop-color="#5d7764" />
+                  </linearGradient>
+                </defs>
+                <g class="spider-legs">
+                  <path d="M68 69C50 65 44 48 26 40 18 36 13 39 10 46M64 77C47 75 37 63 20 64 11 64 7 70 8 77M64 84C46 85 37 99 20 102 12 104 9 111 12 118M69 91C54 100 50 119 35 132 29 138 22 137 18 133M92 69C110 65 116 48 134 40 142 36 147 39 150 46M96 77C113 75 123 63 140 64 149 64 153 70 152 77M96 84C114 85 123 99 140 102 148 104 151 111 148 118M91 91C106 100 110 119 125 132 131 138 138 137 142 133" />
+                  <path class="leg-highlight" d="M68 69C50 65 44 48 26 40 18 36 13 39 10 46M64 77C47 75 37 63 20 64 11 64 7 70 8 77M64 84C46 85 37 99 20 102 12 104 9 111 12 118M69 91C54 100 50 119 35 132 29 138 22 137 18 133M92 69C110 65 116 48 134 40 142 36 147 39 150 46M96 77C113 75 123 63 140 64 149 64 153 70 152 77M96 84C114 85 123 99 140 102 148 104 151 111 148 118M91 91C106 100 110 119 125 132 131 138 138 137 142 133" />
+                </g>
+                <path class="spider-abdomen" d="M80 76c-16 0-27 14-27 32 0 20 12 38 27 38s27-18 27-38c0-18-11-32-27-32Z" />
+                <path class="abdomen-mark" d="M68 94c5 4 8 10 8 17m16-17c-5 4-8 10-8 17M71 125c3 4 6 6 9 7m9-7c-3 4-6 6-9 7" />
+                <ellipse class="spider-cephalothorax" cx="80" cy="68" rx="17" ry="15" />
+                <path class="shell-shine" d="M70 57c3-3 7-4 11-4" />
+              </svg>
+          </template>
+          <template id="art-heights">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <circle cx="119" cy="38" r="16" fill="#efd5a8" />
+              <path d="M8 127 54 62l25 34 25-43 50 74Z" fill="#d4e0d1" />
+              <path d="m53 128 44-57 52 57Z" fill="#aebfae" />
+              <path d="m97 71 13 14 9-9 9 10 5 42H85Z" fill="#eaf0e6" />
+              <path d="M12 128h136" fill="none" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M20 111h120M31 99v27m49-27v27m49-27v27" fill="none" stroke="#819985" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="80" cy="136" rx="60" ry="7" fill="#dfe8db" />
+            </svg>
+          </template>
+          <template id="art-needles">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="80" cy="126" rx="51" ry="9" fill="#dfe8db" />
+              <g transform="rotate(-28 80 78)">
+                <rect x="48" y="61" width="69" height="31" rx="8" fill="#f9fbf6" stroke="#718a77" stroke-width="3" />
+                <rect x="55" y="67" width="45" height="19" rx="4" fill="#d8e6d9" />
+                <path d="M65 67v8m10-8v5m10-5v8m10-8v5" stroke="#8ba08c" stroke-width="2" stroke-linecap="round" />
+                <path d="M48 76H31m0-10v20m-6-10h6M117 76h13" fill="none" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+                <path d="M130 68v16" stroke="#d7a982" stroke-width="8" stroke-linecap="round" />
+              </g>
+              <circle cx="118" cy="40" r="4" fill="#d9e4d7" />
+              <circle cx="39" cy="111" r="3" fill="#e8d7bd" />
+            </svg>
+          </template>
+          <template id="art-flying">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="80" cy="130" rx="57" ry="8" fill="#dfe8db" />
+              <path d="M18 53c0-7 6-12 13-12 4-10 19-9 22 2 8-1 13 4 13 10H18Zm74-18c0-6 5-10 11-10 4-8 16-7 18 2 6-1 11 3 11 8H92Z" fill="#fff" opacity=".8" />
+              <path d="m25 91 45-9 34-32c4-4 9-3 7 3l-15 33 32 9c5 2 5 6 0 8l-34 2-17 22c-3 4-7 3-7-2l1-20-42-5c-6-1-8-7-4-9Z" fill="#809883" />
+              <path d="m79 96 16-9-5 16m-21-21 1 23" fill="none" stroke="#dce7da" stroke-width="3" stroke-linecap="round" />
+              <circle cx="44" cy="62" r="3" fill="#e7d6b8" />
+              <circle cx="130" cy="65" r="4" fill="#d4e0d1" />
+            </svg>
+          </template>
+          <template id="art-dogs">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="82" cy="132" rx="52" ry="8" fill="#dfe8db" />
+              <path d="M39 92c-8-5-13-14-10-24 2-8 9-13 17-11 5-11 16-17 29-16 13 1 22 9 25 21l17 9c7 4 10 11 7 19l-7 18c-2 6-7 9-13 9H55c-10 0-17-8-16-18l1-7Z" fill="#879b83" />
+              <path d="M50 58c-12-5-18 5-13 17 2 6 7 11 13 12m42-20c5-7 14-8 19-2 4 5 2 13-4 18" fill="#718a77" />
+              <path d="M55 112v14m42-14v14m20-29c11 1 15-6 13-13" fill="none" stroke="#647d6b" stroke-width="7" stroke-linecap="round" />
+              <path d="M56 77c5 4 10 4 15 0m13 0c5 4 10 4 15 0" fill="none" stroke="#bdcbb7" stroke-width="2" stroke-linecap="round" opacity=".8" />
+              <circle cx="117" cy="48" r="4" fill="#e8d8bd" />
+            </svg>
+          </template>
+          <template id="art-clowns">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="80" cy="133" rx="47" ry="8" fill="#dfe8db" />
+              <path d="M46 111c3-12 13-19 25-20h18c12 1 22 8 25 20l-8 14H54Z" fill="#d8e3d4" stroke="#819985" stroke-width="3" />
+              <path d="m55 111 10 14m13-34v34m14-34-10 34m-25-16h52" fill="none" stroke="#d69c79" stroke-width="4" stroke-linecap="round" />
+              <path d="M59 83 80 31l22 52c-12 9-31 9-43 0Z" fill="#91a591" stroke="#718a77" stroke-width="3" stroke-linejoin="round" />
+              <path d="m70 57 20 1m-25 14 30 1" stroke="#f4d8ac" stroke-width="6" stroke-linecap="round" />
+              <circle cx="80" cy="28" r="8" fill="#dba67e" />
+              <circle cx="39" cy="65" r="4" fill="#e6c997" />
+              <circle cx="122" cy="72" r="4" fill="#d8a38e" />
+            </svg>
+          </template>
+          <template id="art-darkness">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <rect x="22" y="23" width="116" height="112" rx="30" fill="#718477" />
+              <circle cx="84" cy="65" r="26" fill="#f1dfb7" />
+              <circle cx="97" cy="55" r="25" fill="#718477" />
+              <path d="m47 45 2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm71 25 2 4 4 2-4 2-2 4-2-4-4-2 4-2Zm-45 8 1.5 3.5L78 83l-3.5 1.5L73 88l-1.5-3.5L68 83l3.5-1.5Z" fill="#f2e4c6" />
+              <path d="M72 117h19m-15-2 3-25h5l3 25m-15 0v5h19v-5" fill="none" stroke="#f1dfb7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="81" cy="90" r="5" fill="#e3b989" />
+            </svg>
+          </template>
+          <template id="art-generic">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="80" cy="132" rx="48" ry="8" fill="#dfe8db" />
+              <path d="M80 119V74m0 22C61 96 49 81 49 62c18 0 31 12 31 34Zm0-12c18 0 31-14 31-33-18 0-31 13-31 33Z" fill="#9bad98" stroke="#718a77" stroke-width="3" stroke-linejoin="round" />
+              <path d="M80 119c-12 0-22 5-29 12m29-12c12 0 22 5 29 12" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <circle cx="44" cy="45" r="4" fill="#e8d6b7" />
+              <circle cx="118" cy="47" r="3" fill="#d9a58b" />
+            </svg>
+          </template>
+          <template id="scene-arrival">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eef3e9" />
+              <path d="M0 0h240v112H0Z" fill="#f8f9f4" />
+              <path d="M0 111h240v49H0Z" fill="#e1e9dc" />
+              <path d="M0 0h17v160H0Zm223 0h17v160h-17Z" fill="#d0ddcf" />
+              <path d="M17 0v160m206-160v160" stroke="#afc0ad" stroke-width="3" />
+              <path d="M29 15h62v50H29z" fill="#dce8df" stroke="#9eaf9d" stroke-width="3" />
+              <path d="M60 16v48M30 40h60" stroke="#fff" stroke-width="4" />
+              <path d="M146 111V60h57v51m-47-35h37m-37 17h37" fill="#e9eee5" stroke="#b8c5b5" stroke-width="3" />
+              <path d="M0 111h240M0 133l120-22 120 22M0 151l120-40 120 40" fill="none" stroke="#c3d0c0" stroke-width="2" />
+              <path d="M49 160c3-13 9-18 17-18s15 5 18 18Zm89 0c3-13 9-18 17-18s15 5 18 18Z" fill="#7f947e" />
+              <g fill="none" stroke="#536d58" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M202 56 198 54 195 50 190 49" />
+                <path d="M200 59 196 58 193 60 188 59" />
+                <path d="M200 62 196 64 194 68 190 70" />
+                <path d="M202 64 200 68 200 72 197 74" />
+                <path d="M208 56 212 54 215 50 220 49" />
+                <path d="M210 59 214 58 217 60 222 59" />
+                <path d="M210 62 214 64 216 68 220 70" />
+                <path d="M208 64 210 68 210 72 213 74" />
+              </g>
+              <ellipse cx="205" cy="60" rx="6" ry="8" fill="#718a77" stroke="#536d58" stroke-width="1.5" />
+              <circle cx="205" cy="51" r="4.5" fill="#829982" stroke="#536d58" stroke-width="1.5" />
+              <circle cx="203.5" cy="50" r="1" fill="#f8f9f4" />
+              <circle cx="206.5" cy="50" r="1" fill="#f8f9f4" />
+            </svg>
+          </template>
+          <template id="scene-fact">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <circle cx="120" cy="80" r="55" fill="#e2ecdf" />
+              <path d="M69 121c17-17 19-40 28-59m74 59c-17-17-19-40-28-59M69 121c21-4 35-17 51-41m51 41c-21-4-35-17-51-41M69 121c24 9 44 3 51-41m51 41c-24 9-44 3-51-41" fill="none" stroke="#c4d2c1" stroke-width="2" />
+              <g fill="none" stroke="#536d58" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M114 76 106 72 101 64 93 62" />
+                <path d="M111 81 102 79 96 82 88 80" />
+                <path d="M111 89 103 92 98 100 90 102" />
+                <path d="M114 94 108 101 107 109 100 115" />
+                <path d="M126 76 134 72 139 64 147 62" />
+                <path d="M129 81 138 79 144 82 152 80" />
+                <path d="M129 89 137 92 142 100 150 102" />
+                <path d="M126 94 132 101 133 109 140 115" />
+              </g>
+              <ellipse cx="120" cy="85" rx="10" ry="14" fill="#839a83" stroke="#536d58" stroke-width="2" />
+              <circle cx="120" cy="68" r="7" fill="#718a77" stroke="#536d58" stroke-width="2" />
+              <path d="m116 63-4-4m12 4 4-4" fill="none" stroke="#536d58" stroke-width="2" stroke-linecap="round" />
+              <circle cx="117.5" cy="67" r="1.2" fill="#f8f9f4" />
+              <circle cx="122.5" cy="67" r="1.2" fill="#f8f9f4" />
+              <path d="m43 43 2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm154 13 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#e4c99d" />
+            </svg>
+          </template>
+          <template id="scene-cup-outside">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eef3e9" />
+              <rect x="17" y="16" width="70" height="89" rx="5" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M52 17v87M18 60h68" stroke="#fff" stroke-width="4" />
+              <path d="M0 120h240" stroke="#bdcbb9" stroke-width="4" />
+              <path d="M97 118 107 69h51l10 49Z" fill="#fff" fill-opacity=".72" stroke="#849b85" stroke-width="3" />
+              <path d="M107 69c0-17 11-27 26-27s25 10 25 27Z" fill="#d5e4d7" fill-opacity=".8" stroke="#849b85" stroke-width="3" />
+              <path d="M91 119h84" stroke="#d6a77f" stroke-width="5" stroke-linecap="round" />
+              <g fill="none" stroke="#536d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M130 98 127 96 125 93 121 92" />
+                <path d="M128 100 124 99 121 101 117 100" />
+                <path d="M128 102 124 104 122 107 118 108" />
+                <path d="M130 104 128 107 128 110 125 112" />
+                <path d="M134 98 137 96 139 93 143 92" />
+                <path d="M136 100 140 99 143 101 147 100" />
+                <path d="M136 102 140 104 142 107 146 108" />
+                <path d="M134 104 136 107 136 110 139 112" />
+              </g>
+              <ellipse cx="132" cy="100" rx="4.5" ry="5.5" fill="#718a77" />
+              <circle cx="132" cy="94" r="3" fill="#829982" />
+              <path d="M191 104c4-8 9-8 13 0m-6-7v14m14-7h-16" fill="none" stroke="#91a591" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-helper">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf2e8" />
+              <path d="M0 0h240v122H0Z" fill="#f8f9f4" />
+              <path d="M0 122h240v38H0Z" fill="#e1e9dc" />
+              <path d="M30 122V27h52v95m-39-69h26m-26 20h26" fill="#e8eee5" stroke="#b5c3b2" stroke-width="3" />
+              <path d="M117 121V73c0-12 9-21 21-21s21 9 21 21v48" fill="#90a38d" />
+              <circle cx="138" cy="44" r="17" fill="#e9c7a6" />
+              <path d="M126 45c5 7 19 7 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+              <path d="M107 121v-22m62 22V99" stroke="#708873" stroke-width="8" stroke-linecap="round" />
+              <g fill="none" stroke="#536d58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M191 83 187 81 184 77 179 76" />
+                <path d="M189 85 184 84 181 86 176 85" />
+                <path d="M189 87 184 90 181 94 176 95" />
+                <path d="M191 89 189 93 189 97 186 100" />
+                <path d="M195 83 199 81 202 77 207 76" />
+                <path d="M197 85 202 84 205 86 210 85" />
+                <path d="M197 87 202 90 205 94 210 95" />
+                <path d="M195 89 197 93 197 97 200 100" />
+              </g>
+              <ellipse cx="193" cy="85" rx="5" ry="6" fill="#718a77" />
+              <circle cx="193" cy="78" r="3.5" fill="#829982" />
+            </svg>
+          </template>
+          <template id="scene-outdoors">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <circle cx="188" cy="35" r="15" fill="#ecd7ad" />
+              <path d="M0 110c40-25 73-25 116 0s80 24 124 0v50H0Z" fill="#dce8d9" />
+              <path d="M0 129c46-17 75-14 111 2s81 16 129-3v32H0Z" fill="#c6d6c3" />
+              <path d="M42 126c1-26 8-42 20-53m-20 53c-3-20-10-28-19-34m104 37c0-27 8-45 19-57m-19 57c-2-19-10-29-20-34" fill="none" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M56 91c-13 0-17-8-17-15 12 0 17 5 17 15Zm71 4c14 0 18-8 18-15-13 0-18 5-18 15Z" fill="#91a591" />
+              <g fill="none" stroke="#536d58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M110 118 107 116 105 113 101 112" />
+                <path d="M108 120 104 119 101 121 97 120" />
+                <path d="M108 122 104 124 102 127 98 128" />
+                <path d="M110 124 108 127 108 130 105 132" />
+                <path d="M114 118 117 116 119 113 123 112" />
+                <path d="M116 120 120 119 123 121 127 120" />
+                <path d="M116 122 120 124 122 127 126 128" />
+                <path d="M114 124 116 127 116 130 119 132" />
+              </g>
+              <ellipse cx="112" cy="120" rx="4.5" ry="5.5" fill="#718a77" />
+              <circle cx="112" cy="114" r="3" fill="#829982" />
+            </svg>
+          </template>
+          <template id="scene-pause">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eef3e9" />
+              <path d="M0 0h240v118H0Z" fill="#f8f9f4" />
+              <path d="M0 118h240v42H0Z" fill="#e1e9dc" />
+              <rect x="31" y="28" width="76" height="88" rx="5" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M69 29v86M32 71h73" stroke="#fff" stroke-width="4" />
+              <path d="M145 118V77h55v41m-45-24h36" fill="#e8eee5" stroke="#b5c3b2" stroke-width="3" />
+              <path d="M0 118h240" stroke="#bdcbb9" stroke-width="4" />
+              <g fill="none" stroke="#536d58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M137 80 133 78 130 74 125 73" />
+                <path d="M135 82 130 81 127 83 122 82" />
+                <path d="M135 84 130 87 127 91 122 92" />
+                <path d="M137 86 135 90 135 94 132 97" />
+                <path d="M141 80 145 78 148 74 153 73" />
+                <path d="M143 82 148 81 151 83 156 82" />
+                <path d="M143 84 148 87 151 91 156 92" />
+                <path d="M141 86 143 90 143 94 146 97" />
+              </g>
+              <ellipse cx="139" cy="82" rx="5" ry="6" fill="#718a77" />
+              <circle cx="139" cy="75" r="3.5" fill="#829982" />
+            </svg>
+          </template>
+          <template id="scene-heights">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <rect x="28" y="18" width="184" height="104" rx="8" fill="#dce9df" stroke="#9eaf9d" stroke-width="4" />
+              <path d="M32 98 82 48l30 32 30-42 66 64v16H32Z" fill="#aebfae" />
+              <path d="m103 79 9 10 14-18 17 20 9-9 37 36H75Z" fill="#f8f9f4" />
+              <circle cx="175" cy="42" r="12" fill="#efd5a8" />
+              <path d="M120 20v102M30 71h180M20 129h200" fill="none" stroke="#fff" stroke-width="5" />
+              <path d="M80 160c3-17 10-24 19-24s17 7 20 24m48 0c3-17 10-24 19-24s17 7 20 24" fill="#819985" />
+              <ellipse cx="120" cy="144" rx="72" ry="7" fill="#d2dfd0" />
+            </svg>
+          </template>
+          <template id="scene-needles">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eef3e9" />
+              <path d="M0 112h240v48H0Z" fill="#e1e9dc" />
+              <rect x="24" y="20" width="66" height="69" rx="5" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M57 21v67M25 54h64" stroke="#fff" stroke-width="4" />
+              <path d="M136 117V72c0-15 10-25 24-25s24 10 24 25v45" fill="#8fa38e" />
+              <circle cx="160" cy="40" r="17" fill="#e9c7a6" />
+              <path d="M147 41c6 7 20 7 26 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+              <path d="M123 119h66" stroke="#718a77" stroke-width="5" stroke-linecap="round" />
+              <rect x="83" y="100" width="39" height="23" rx="4" fill="#fff" stroke="#a8b8a4" stroke-width="2" />
+              <path d="M91 112h23m-11-7v14" stroke="#829985" stroke-width="3" stroke-linecap="round" />
+              <path d="M205 118c2-20 8-29 17-34m-17 34c-2-14-7-20-13-24" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M205 95c-10 0-13-6-13-12 8 0 13 4 13 12Zm8-5c8 0 11-5 11-11-7 0-11 4-11 11Z" fill="#91a591" />
+            </svg>
+          </template>
+          <template id="airplane-cabin-illustration">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <linearGradient id="cabin-window" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#91cce9" />
+                  <stop offset="1" stop-color="#e4f4f4" />
+                </linearGradient>
+                <clipPath id="airplane-window-view">
+                  <ellipse cx="120" cy="80" rx="44" ry="58" />
+                </clipPath>
+              </defs>
+              <rect width="240" height="160" rx="18" fill="#aeb7b6" />
+              <path d="M0 0h240v23c-52 3-86 10-120 19C83 52 41 34 0 36Z" fill="#7f8a8c" />
+              <path d="M0 30c54-9 87-1 119 15 38 19 75 5 121-12v127H0Z" fill="#c7ccca" />
+              <path d="M0 132c42-8 77-3 119 5 43 8 80 4 121-5v28H0Z" fill="#8d9695" />
+              <ellipse cx="120" cy="80" rx="51" ry="66" fill="#4a5558" />
+              <ellipse cx="120" cy="80" rx="47" ry="62" fill="#c6ccca" />
+              <ellipse cx="120" cy="80" rx="44" ry="58" fill="url(#cabin-window)" />
+              <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying" display="none">
+                <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
+                  <g transform="translate(14 0)">
+                  <path d="M94 15h52v60H94Z" fill="#acd5e2" />
+                  <path d="M94 57h52v30H94Z" fill="#879396" />
+                  <path d="M97 54 109 45h23l15 10v30H97Z" fill="#aeb8b6" />
+                  </g>
+                </g>
+              </g>
+              <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying-clouds" display="none">
+                <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
+                  <g transform="translate(14 0)">
+                  <path d="M94 15h52v60H94Z" fill="#9bcde1" />
+                  <path d="M94 61c12-5 22 2 32-2s15 2 24-2v31H94Z" fill="#9aa8a6" />
+                  </g>
+                </g>
+              </g>
+              <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying-seat" display="none">
+                <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
+                  <g transform="translate(14 0)">
+                  <path d="M94 15h52v60H94Z" fill="#7fc4e5" />
+                  <path d="M99 38c0-1.5 1.2-2.5 2.8-2.5.7-2 3.7-2.7 5.2-.8 1.7-.5 3.2.6 3.2 2.2H99Z" fill="#f7fbfa" />
+                  <path d="M126 33c0-1.3 1.1-2.3 2.5-2.3.8-1.8 3.4-2.4 4.8-.7 1.5-.5 2.9.5 2.9 2H126Z" fill="#f7fbfa" />
+                  <path d="M93 58c10-9 20-8 30 0s17 8 26-1v30H93Z" fill="#e7f2ef" />
+                  <path d="M120 31c-1.5 0-2.5 1.8-2.5 4v6l-7.5 4c-.8.4-.7 1.3.2 1.5l7.3-1v8l-3.2 3c-.7.7.1 1.5.8 1.2l4.9-2.4 4.9 2.4c.7.3 1.5-.5.8-1.2l-3.2-3v-8l7.3 1c.9-.2 1-1.1.2-1.5l-7.5-4v-6c0-2.2-1-4-2.5-4Z" fill="#f5f7f5" stroke="#71858b" stroke-width=".8" stroke-linejoin="round" />
+                  <ellipse cx="115.7" cy="44.7" rx="1.1" ry="2.1" fill="#71858b" />
+                  <ellipse cx="124.3" cy="44.7" rx="1.1" ry="2.1" fill="#71858b" />
+                  </g>
+                </g>
+              </g>
+              <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying-lounge" display="none">
+                <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
+                  <g transform="translate(14 0)">
+                  <path d="M94 15h52v60H94Z" fill="#8bc9e4" />
+                  <circle cx="131" cy="43" r="7" fill="#f3d996" />
+                  <path d="M99 37c0-1.5 1.2-2.5 2.8-2.5.7-2 3.7-2.7 5.2-.8 1.7-.5 3.2.6 3.2 2.2H99Z" fill="#f7fbfa" />
+                  <path d="M112 31c0-1.2 1-2.1 2.3-2.1.7-1.6 3-2.1 4.3-.6 1.4-.4 2.6.4 2.6 1.8H112Z" fill="#f7fbfa" />
+                  <path d="M93 61c9-11 18-10 27 0s17 10 27-1v29H93Z" fill="#f7f7f0" />
+                  </g>
+                </g>
+              </g>
+              <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying-turbulence" display="none">
+                <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
+                  <g transform="translate(14 0)">
+                  <path d="M94 15h52v60H94Z" fill="#9bcde1" />
+                  <path d="M98 36c0-1.5 1.2-2.5 2.8-2.5.7-2 3.7-2.7 5.2-.8 1.7-.5 3.2.6 3.2 2.2H98Z" fill="#f7fbfa" />
+                  <path d="M123 32c0-1.3 1.1-2.3 2.5-2.3.8-1.8 3.4-2.4 4.8-.7 1.5-.5 2.9.5 2.9 2H123Z" fill="#f7fbfa" />
+                  <path d="M93 60c9-10 18-10 27 0s18 10 27 0v30H93Z" fill="#f4f5ef" />
+                  <path d="M96 51c8-6 13-6 20 0s12 6 19 0" fill="none" stroke="#8fa7a7" stroke-width="2" />
+                  </g>
+                </g>
+              </g>
+              <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying-cruise" display="none">
+                <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
+                  <g transform="translate(14 0)">
+                  <path d="M94 15h52v60H94Z" fill="#7fc4e5" />
+                  <circle cx="131" cy="42" r="7" fill="#f3d996" />
+                  <path d="M93 59c9-11 18-11 27 0s18 11 27 0v31H93Z" fill="#fff" />
+                  </g>
+                </g>
+              </g>
+              <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying-cabin" display="none">
+                <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
+                  <g transform="translate(14 0)">
+                  <path d="M94 15h52v60H94Z" fill="#a6d9e9" />
+                  <path d="M93 61c9-8 18-8 27 0s18 8 27 0v29H93Z" fill="#fff" />
+                  </g>
+                </g>
+              </g>
+              <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying-pause" display="none">
+                <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
+                  <g transform="translate(14 0)">
+                  <path d="M94 15h52v60H94Z" fill="#b5d3dc" />
+                  <path d="M93 60c9-9 18-9 27 0s18 9 27 0v30H93Z" fill="#e6ece9" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </template>
+          <template id="scene-flying">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <clipPath id="gate-window-clip"><rect x="25" y="14" width="68" height="92" rx="31" /></clipPath>
+              </defs>
+              <rect width="240" height="160" rx="18" fill="#edf2eb" />
+              <path d="M0 0h240v119H0Z" fill="#f8f9f4" />
+              <path d="M0 119h240v41H0Z" fill="#dce5d8" />
+              <rect x="25" y="14" width="68" height="92" rx="31" fill="#dce9df" stroke="#9eaf9d" stroke-width="4" />
+              <g clip-path="url(#gate-window-clip)">
+                <path d="M59 16v88m-31-45h62" stroke="#fff" stroke-width="4" />
+                <path d="M31 35c14-8 31-8 56 0m-56 39c15-8 32-8 56 0" fill="none" stroke="#91a591" stroke-width="2" opacity=".7" />
+              </g>
+              <rect x="25" y="14" width="68" height="92" rx="31" fill="none" stroke="#9eaf9d" stroke-width="4" />
+              <path d="M129 103V46c0-12 9-20 21-20s21 8 21 20v57m-42-34h42" fill="#829985" />
+              <circle cx="150" cy="48" r="13" fill="#e9c7a6" />
+              <path d="M118 105h68v19h-68Zm8 19v14m52-14v14" fill="#91a591" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M0 140h240" stroke="#c3d0c0" stroke-width="3" />
+              <path d="M197 45h23v50h-23Z" fill="#e7ece3" />
+            </svg>
+          </template>
+          <template id="scene-dogs">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <circle cx="192" cy="34" r="14" fill="#ecd7ad" />
+              <path d="M0 103c42-26 82-21 124 0s75 20 116-1v58H0Z" fill="#dce8d9" />
+              <path d="M43 129V67m-15 17 15-17 16 17m109 48V61m-15 17 15-17 16 17" fill="none" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M44 76c-15 0-18-9-17-17 12 0 17 6 17 17Zm122-8c14 0 18-8 18-15-13 0-18 5-18 15Z" fill="#91a591" />
+              <circle cx="101" cy="84" r="12" fill="#e9c7a6" />
+              <path d="M91 98c3-9 18-9 21 0v29H91Z" fill="#829982" />
+              <path d="M132 118c-9-3-15-11-13-19 2-7 9-10 15-7 5-7 16-7 21-1l11 6c5 3 6 9 3 14l-5 9c-2 4-6 6-10 6h-13c-6 0-10-3-11-8Z" fill="#b68e70" />
+              <path d="M136 125v8m20-8v8m-39-29-8-4" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M114 96c3 15 9 21 18 23" fill="none" stroke="#d69c79" stroke-width="2.5" />
+              <path d="M0 139h240" stroke="#b9cbb6" stroke-width="3" />
+            </svg>
+          </template>
+          <template id="scene-clowns">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#f0eee6" />
+              <path d="M0 0h44v160H0Zm196 0h44v160h-44Z" fill="#b98578" />
+              <path d="M44 0h152v125H44Z" fill="#e8d8c8" />
+              <path d="M44 119h152v41H44Z" fill="#d1dfd0" />
+              <circle cx="120" cy="53" r="28" fill="#f3d9bd" stroke="#d3a784" stroke-width="2" />
+              <path d="m96 36 24-27 24 27Z" fill="#839985" />
+              <circle cx="120" cy="9" r="6" fill="#e1b987" />
+              <circle cx="109" cy="51" r="2.5" fill="#536d58" />
+              <circle cx="131" cy="51" r="2.5" fill="#536d58" />
+              <path d="M110 65c6 5 14 5 20 0" fill="none" stroke="#b76e64" stroke-width="3" stroke-linecap="round" />
+              <circle cx="102" cy="59" r="5" fill="#d99d8d" opacity=".65" />
+              <circle cx="138" cy="59" r="5" fill="#d99d8d" opacity=".65" />
+              <path d="M83 100c11-10 24-15 37-15s26 5 37 15v20H83Z" fill="#91a591" />
+              <path d="M68 132h104m-91-12v12m78-12v12" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <circle cx="60" cy="33" r="3" fill="#ecd7ad" />
+              <circle cx="180" cy="51" r="3" fill="#ecd7ad" />
+            </svg>
+          </template>
+          <template id="scene-darkness">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#e9eee7" />
+              <path d="M0 0h240v119H0Z" fill="#f4f4ec" />
+              <path d="M0 119h240v41H0Z" fill="#dce5d8" />
+              <rect x="25" y="18" width="73" height="72" rx="5" fill="#51645e" stroke="#a8b8a4" stroke-width="4" />
+              <circle cx="74" cy="42" r="13" fill="#f1dfb7" />
+              <circle cx="80" cy="36" r="12" fill="#51645e" />
+              <path d="M61 18v72M26 54h70" stroke="#d4dfd2" stroke-width="3" />
+              <path d="M120 120V92h83v28m-71-17h59" fill="#f7f8f3" stroke="#aebda9" stroke-width="3" />
+              <path d="M118 91c0-10 8-17 18-17s18 7 18 17" fill="#c9d7c6" />
+              <path d="M178 108h22m-19 0 3-21h10l3 21m-20 0v5h24v-5" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M181 86c0-8 5-13 11-13s11 5 11 13Z" fill="#ecd7ad" opacity=".8" />
+              <path d="M0 121h240" stroke="#b9c8b7" stroke-width="3" />
+              <path d="m125 41 2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm86 8 1.5 3.5L216 54l-3.5 1.5L211 59l-1.5-3.5L206 54l3.5-1.5Z" fill="#e4c99d" />
+            </svg>
+          </template>
+          <template id="scene-heights-window">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <rect x="22" y="16" width="196" height="108" rx="8" fill="#dce9df" stroke="#9eaf9d" stroke-width="4" />
+              <path d="M26 94 82 48l31 30 31-37 70 65v14H26Z" fill="#aebfae" />
+              <path d="M120 18v106M24 69h192" stroke="#fff" stroke-width="5" />
+              <path d="M0 139h240" stroke="#b9c8b7" stroke-width="4" />
+              <path d="M71 160v-18c0-11 8-18 18-18s18 7 18 18v18m44 0v-18c0-11 8-18 18-18s18 7 18 18v18" fill="#819985" />
+              <circle cx="181" cy="40" r="11" fill="#efd5a8" />
+            </svg>
+          </template>
+          <template id="scene-heights-view">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eaf1e7" />
+              <circle cx="183" cy="35" r="13" fill="#efd5a8" />
+              <path d="M0 108 54 54l34 35 42-51 49 51 24-22 37 40v52H0Z" fill="#aebfae" />
+              <path d="m88 89 42-51 20 25-13-3-12 9-12-3-25 30Zm73 0 18-22 17 18-11-3-8 5-7-2Z" fill="#f8f9f4" />
+              <path d="M0 125c42-14 77-13 114 0s80 14 126-1v36H0Z" fill="#c6d6c3" />
+              <ellipse cx="120" cy="145" rx="70" ry="7" fill="#d8e4d5" />
+            </svg>
+          </template>
+          <template id="scene-heights-seat">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#f0f3eb" />
+              <rect x="148" y="20" width="67" height="80" rx="6" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M181 21v78M149 59h65" stroke="#fff" stroke-width="4" />
+              <path d="m151 77 19-17 14 14 12-22 15 23v22h-60Z" fill="#aebfae" />
+              <path d="M27 92h66c10 0 17 8 17 18v19H27c-8 0-13-6-13-14v-9c0-8 5-14 13-14Z" fill="#819985" />
+              <path d="M27 127v18m67-18v18m-67 0h67" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="120" cy="149" rx="92" ry="6" fill="#d9e3d5" />
+            </svg>
+          </template>
+          <template id="scene-heights-pause">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#f0f3eb" />
+              <rect x="28" y="18" width="79" height="81" rx="6" fill="#e0e9dd" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M67 20v77M29 58h77" stroke="#fff" stroke-width="4" />
+              <path d="M135 111h67v9h-67Zm7-9h53v-12h-53Zm9-12h35v-12h-35Z" fill="#91a591" />
+              <path d="M147 121v15m42-15v15m-42 0h42" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M25 145h190" stroke="#c3d0c0" stroke-width="4" stroke-linecap="round" />
+              <circle cx="180" cy="45" r="11" fill="#e8d6b7" />
+            </svg>
+          </template>
+          <template id="scene-needles-question">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eef3e9" />
+              <rect x="26" y="18" width="62" height="66" rx="5" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M57 19v64M27 50h60" stroke="#fff" stroke-width="4" />
+              <path d="M135 120V76c0-14 9-23 23-23s23 9 23 23v44" fill="#8fa38e" />
+              <circle cx="158" cy="43" r="16" fill="#e9c7a6" />
+              <path d="M146 44c5 6 19 6 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+              <path d="M121 121h72" stroke="#718a77" stroke-width="5" stroke-linecap="round" />
+              <path d="M105 55c0-10 8-18 18-18s18 8 18 18c0 8-5 12-12 16l-2 7m-4 8h1" fill="#fff" stroke="#91a591" stroke-width="3" stroke-linecap="round" />
+              <path d="M0 139h240" stroke="#c3d0c0" stroke-width="3" />
+            </svg>
+          </template>
+          <template id="scene-needles-plan">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#f0f3eb" />
+              <rect x="45" y="24" width="150" height="99" rx="8" fill="#fff" stroke="#d3dfd1" stroke-width="3" />
+              <path d="M67 52h105M67 70h85M67 88h96" stroke="#bccbb9" stroke-width="4" stroke-linecap="round" />
+              <circle cx="57" cy="52" r="4" fill="#819985" /><circle cx="57" cy="70" r="4" fill="#819985" /><circle cx="57" cy="88" r="4" fill="#819985" />
+              <path d="m156 112 8 9 19-23" fill="none" stroke="#718a77" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M22 133h196" stroke="#c3d0c0" stroke-width="4" stroke-linecap="round" />
+              <path d="M34 132c2-13 7-19 14-19s12 6 14 19m-14-19v-8" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M28 105h39l-4 14H32Z" fill="#dce9df" />
+            </svg>
+          </template>
+          <template id="scene-needles-support">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <path d="M0 119h240v41H0Z" fill="#e1e9dc" />
+              <circle cx="91" cy="61" r="17" fill="#e9c7a6" />
+              <circle cx="148" cy="61" r="17" fill="#d9ae8e" />
+              <path d="M63 119V91c0-13 11-22 28-22s28 9 28 22v28Zm29-28 15 14 13-14v28H92Z" fill="#819985" />
+              <path d="M120 119V91c0-13 11-22 28-22s28 9 28 22v28Z" fill="#aebfae" />
+              <path d="M0 123h240" stroke="#b9c8b7" stroke-width="4" />
+              <path d="M45 37h30m-15-15v30m86-18h22m-11-11v22" stroke="#e4c99d" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-needles-pause">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eef3e9" />
+              <rect x="29" y="18" width="67" height="65" rx="5" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M62 19v63M30 50h65" stroke="#fff" stroke-width="4" />
+              <path d="M130 112V79c0-12 8-20 20-20s20 8 20 20v33Z" fill="#819985" />
+              <circle cx="150" cy="48" r="15" fill="#e9c7a6" />
+              <path d="M120 115h62" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M40 118h54v10H40Zm7-10h40v-13H47Z" fill="#91a591" />
+              <path d="M52 128v13m30-13v13" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M24 146h192" stroke="#c3d0c0" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-flying-clouds">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <clipPath id="taxi-window-left"><rect x="47" y="16" width="48" height="76" rx="22" /></clipPath>
+                <clipPath id="taxi-window-right"><rect x="145" y="16" width="48" height="76" rx="22" /></clipPath>
+              </defs>
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <path d="M0 0h240v160H0Z" fill="#f7f8f3" />
+              <path d="M0 0h28v160H0Zm212 0h28v160h-28Z" fill="#dce5d8" />
+              <path d="M28 0v160m184-160v160" stroke="#a8b8a4" stroke-width="4" />
+              <rect x="47" y="16" width="48" height="76" rx="22" fill="#d9e8e4" stroke="#819985" stroke-width="4" />
+              <rect x="145" y="16" width="48" height="76" rx="22" fill="#d9e8e4" stroke="#819985" stroke-width="4" />
+              <g clip-path="url(#taxi-window-left)">
+                <path d="M52 68c11-12 23-12 38 0v17H52Z" fill="#eaf3f2" />
+                <path d="M57 77h28" stroke="#8ba49b" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <g clip-path="url(#taxi-window-right)">
+                <path d="M150 61c11-12 23-12 38 0v24h-38Z" fill="#eaf3f2" />
+                <path d="M158 73h28m-18 7h15" stroke="#8ba49b" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <rect x="47" y="16" width="48" height="76" rx="22" fill="none" stroke="#819985" stroke-width="4" />
+              <rect x="145" y="16" width="48" height="76" rx="22" fill="none" stroke="#819985" stroke-width="4" />
+              <path d="M35 104h170l18 42H17Z" fill="#e7ece3" />
+              <path d="M45 115v19m150-19v19" stroke="#b3c2b0" stroke-width="3" />
+              <path d="M0 146h240" stroke="#c3d0c0" stroke-width="4" />
+              <path d="M106 113h28v17h-28Z" fill="#819985" />
+            </svg>
+          </template>
+          <template id="scene-flying-seat">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <clipPath id="takeoff-window-clip"><rect x="139" y="18" width="72" height="91" rx="28" /></clipPath>
+              </defs>
+              <rect width="240" height="160" rx="18" fill="#eef3e9" />
+              <path d="M0 0h240v160H0Z" fill="#f5f7f1" />
+              <rect x="139" y="18" width="72" height="91" rx="28" fill="#d8e9e9" stroke="#819985" stroke-width="4" />
+              <g clip-path="url(#takeoff-window-clip)">
+                <path d="M176 21v85m-34-43h66" stroke="#fff" stroke-width="5" />
+                <path d="M143 81c13-12 25-12 34 0s18 11 31-1v22h-65Z" fill="#c1d5ca" />
+                <path d="m148 77 19-13 23-5-11 13 24 10-2 5-30-7-16 12Z" fill="#fff" stroke="#8fa99b" stroke-width="2" stroke-linejoin="round" />
+              </g>
+              <rect x="139" y="18" width="72" height="91" rx="28" fill="none" stroke="#819985" stroke-width="4" />
+              <path d="M0 127h240" stroke="#c3d0c0" stroke-width="4" />
+              <path d="M28 100h54c10 0 16 7 16 17v12H28c-8 0-13-6-13-13v-3c0-7 5-13 13-13Zm9-38h34c10 0 16 7 16 17v20H37Z" fill="#819985" />
+              <path d="M39 128v17m47-17v17m-47 0h47" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
+              <circle cx="68" cy="53" r="11" fill="#e9c7a6" />
+              <path d="M116 88h13m-13 8h8" stroke="#9cab9b" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-flying-lounge">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <clipPath id="anchor-window-clip"><rect x="145" y="17" width="65" height="75" rx="27" /></clipPath>
+              </defs>
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <rect x="145" y="17" width="65" height="75" rx="27" fill="#d9e8e4" stroke="#819985" stroke-width="4" />
+              <g clip-path="url(#anchor-window-clip)">
+                <path d="M177 20v69m-29-35h59" stroke="#fff" stroke-width="4" />
+                <path d="M149 63c11-13 22-13 31 0s18 10 26-2v24h-57Z" fill="#c6d6c3" />
+              </g>
+              <rect x="145" y="17" width="65" height="75" rx="27" fill="none" stroke="#819985" stroke-width="4" />
+              <path d="M26 91h59c10 0 16 7 16 17v18H26c-8 0-13-6-13-13v-8c0-8 5-14 13-14Z" fill="#819985" />
+              <path d="M27 125v17m61-17v17" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
+              <circle cx="119" cy="94" r="10" fill="#e9c7a6" />
+              <path d="M105 127v-18c0-8 6-13 14-13s14 5 14 13v18Z" fill="#aebfae" />
+              <path d="M18 146h205" stroke="#c3d0c0" stroke-width="4" />
+              <path d="M137 102h19v18h-10c-3-5-6-7-9-7Zm19 0h8v18h-8" fill="#f8f6ec" stroke="#829985" stroke-width="2" stroke-linejoin="round" />
+              <path d="M140 106h11m-11 5h11m7-5h5m-5 5h5" stroke="#bdcbb9" stroke-width="1.5" />
+            </svg>
+          </template>
+          <template id="scene-flying-turbulence">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <clipPath id="bump-window-clip"><rect x="156" y="20" width="56" height="78" rx="23" /></clipPath>
+              </defs>
+              <rect width="240" height="160" rx="18" fill="#edf2eb" />
+              <rect x="156" y="20" width="56" height="78" rx="23" fill="#d9e8e4" stroke="#819985" stroke-width="4" />
+              <g clip-path="url(#bump-window-clip)">
+                <path d="M184 22v74m-25-37h50" stroke="#fff" stroke-width="4" />
+                <path d="M160 73c10-12 18-12 27 0s16 9 22-1v21h-49Z" fill="#c6d6c3" />
+              </g>
+              <rect x="156" y="20" width="56" height="78" rx="23" fill="none" stroke="#819985" stroke-width="4" />
+              <path d="M0 124h240" stroke="#c3d0c0" stroke-width="4" />
+              <path d="M25 97h47c9 0 15 6 15 15v12H25c-8 0-12-5-12-12v-3c0-7 4-12 12-12Zm7-35h32c9 0 15 7 15 16v19H32Z" fill="#819985" />
+              <circle cx="59" cy="53" r="10" fill="#e9c7a6" />
+              <path d="M80 99v18m-7-8h14" stroke="#647d6b" stroke-width="3" stroke-linecap="round" />
+              <rect x="112" y="94" width="19" height="22" rx="3" fill="#fff" stroke="#a8b8a4" stroke-width="2" transform="rotate(8 112 94)" />
+              <path d="M111 115h27" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M28 37c6-5 12-5 18 0m-16-9c7-4 14-4 21 0" fill="none" stroke="#91a591" stroke-width="2" stroke-linecap="round" />
+              <path d="M177 52c4-5 8-5 12 0m-10-9c5-4 10-4 15 0" fill="none" stroke="#91a591" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-flying-cruise">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <defs>
+                <clipPath id="cruise-window-clip"><rect x="66" y="15" width="108" height="116" rx="48" /></clipPath>
+              </defs>
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <path d="M0 0h240v160H0Z" fill="#f8f9f4" />
+              <rect x="66" y="15" width="108" height="116" rx="48" fill="#d9e8e4" stroke="#819985" stroke-width="5" />
+              <g clip-path="url(#cruise-window-clip)">
+                <path d="M120 19v107m-50-54h100" stroke="#fff" stroke-width="5" />
+                <circle cx="157" cy="40" r="11" fill="#efd5a8" />
+                <path d="M72 87c14-15 29-15 46 0s34 13 52-2v36H72Z" fill="#fff" opacity=".95" />
+                <path d="m88 91 23-8 22 4 22 12-20-3-15 8-14-8Z" fill="#aebfae" stroke="#91a591" stroke-width="2" stroke-linejoin="round" />
+              </g>
+              <rect x="66" y="15" width="108" height="116" rx="48" fill="none" stroke="#819985" stroke-width="5" />
+              <path d="M0 146h240" stroke="#c3d0c0" stroke-width="4" />
+              <path d="M24 45h25m-21 9h17m122 57h22m-19 8h14" stroke="#aebfae" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-flying-cabin">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eef3e9" />
+              <path d="M0 0h240v160H0Z" fill="#f7f8f3" />
+              <rect x="166" y="17" width="52" height="72" rx="22" fill="#d9e8e4" stroke="#819985" stroke-width="4" />
+              <path d="M192 19v68m-23-34h46" stroke="#fff" stroke-width="4" />
+              <path d="M0 125h240" stroke="#c3d0c0" stroke-width="4" />
+              <path d="M26 99h48c9 0 15 7 15 16v12H26c-8 0-12-5-12-12v-4c0-7 4-12 12-12Zm8-36h33c10 0 15 7 15 16v20H34Z" fill="#819985" />
+              <path d="M37 127v17m43-17v17m-43 0h43" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
+              <circle cx="62" cy="54" r="10" fill="#e9c7a6" />
+              <path d="M108 68c8-11 16-11 24 0m-12-9v17" fill="none" stroke="#91a591" stroke-width="3" stroke-linecap="round" />
+              <path d="m59 65 15 33m-6-4 12 10" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M112 108h39m-32-8v16m25-16v16" stroke="#aebfae" stroke-width="3" stroke-linecap="round" />
+              <path d="M0 147h240" stroke="#c3d0c0" stroke-width="3" />
+            </svg>
+          </template>
+          <template id="scene-flying-pause">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#f0f3eb" />
+              <rect x="143" y="18" width="64" height="78" rx="26" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M175 20v74m-29-37h58" stroke="#fff" stroke-width="4" />
+              <path d="M25 105h69c8 0 14 6 14 14v10H25c-7 0-11-5-11-11v-2c0-6 4-11 11-11Z" fill="#91a591" />
+              <path d="M30 129v14m58-14v14" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <rect x="151" y="113" width="42" height="17" rx="4" fill="#fff" stroke="#b9c8b7" stroke-width="2" />
+              <path d="M0 146h240" stroke="#c3d0c0" stroke-width="4" />
+              <circle cx="75" cy="53" r="12" fill="#efd5a8" />
+              <circle cx="112" cy="62" r="18" fill="#f8f9f4" stroke="#a8b8a4" stroke-width="2" />
+              <path d="M107 53v18m10-18v18" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-dogs-bench">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <circle cx="197" cy="32" r="13" fill="#ecd7ad" />
+              <path d="M0 106c44-24 84-20 122 0s77 17 118-2v56H0Z" fill="#dce8d9" />
+              <path d="M31 124h64m-57 0v15m50-15v15" stroke="#829985" stroke-width="5" stroke-linecap="round" />
+              <path d="M151 114c-8-3-12-10-10-17 2-6 8-8 13-5 4-6 13-6 18-1l9 5c4 3 5 8 2 12l-4 8c-2 3-5 5-9 5h-11c-4 0-7-2-8-7Z" fill="#b68e70" />
+              <path d="M157 122v8m18-8v8m-38-30-8-4" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M114 87c10 14 23 22 40 24" fill="none" stroke="#d69c79" stroke-width="2" />
+              <path d="M0 140h240" stroke="#b9cbb6" stroke-width="3" />
+              <path d="M49 120V58m-15 16 15-16 16 16" fill="none" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-dogs-watch">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <path d="M0 110c43-22 83-21 124 0s76 18 116-1v51H0Z" fill="#dce8d9" />
+              <path d="M32 98h65c9 0 15 7 15 16v15H32c-8 0-13-6-13-13v-5c0-7 5-13 13-13Zm12 30v14m51-14v14" fill="#819985" stroke="#647d6b" stroke-width="4" />
+              <path d="M157 120c-7-3-10-9-8-15 2-5 7-7 11-4 4-5 11-5 15-1l8 5c4 2 4 7 2 10l-4 7c-2 3-4 4-7 4h-10c-4 0-6-2-7-6Z" fill="#b68e70" />
+              <path d="M162 126v7m15-7v7m-30-23-8-3" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M130 98c8 12 16 17 29 20" fill="none" stroke="#d69c79" stroke-width="2" />
+              <circle cx="190" cy="36" r="12" fill="#ecd7ad" />
+              <path d="M0 143h240" stroke="#b9cbb6" stroke-width="3" />
+            </svg>
+          </template>
+          <template id="scene-dogs-leave">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf3e9" />
+              <path d="M0 98c42-23 82-23 123 0s77 20 117-1v63H0Z" fill="#dce8d9" />
+              <path d="M17 136c45-28 95-28 148-3" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+              <circle cx="83" cy="69" r="12" fill="#e9c7a6" />
+              <circle cx="111" cy="61" r="12" fill="#d9ae8e" />
+              <path d="M66 119V92c0-11 7-18 17-18s17 7 17 18v27Zm28 0V84c0-11 7-18 17-18s17 7 17 18v35Z" fill="#819985" />
+              <path d="M72 119v19m43-19v19" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
+              <circle cx="190" cy="39" r="12" fill="#ecd7ad" />
+              <path d="M18 146h205" stroke="#b9cbb6" stroke-width="3" />
+            </svg>
+          </template>
+          <template id="scene-dogs-pause">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eff3ea" />
+              <circle cx="178" cy="35" r="13" fill="#ecd7ad" />
+              <path d="M0 105c45-24 86-20 127 0s73 19 113-1v56H0Z" fill="#dce8d9" />
+              <path d="M61 123h74m-66 0v16m58-16v16" stroke="#829985" stroke-width="5" stroke-linecap="round" />
+              <path d="M0 143h240" stroke="#b9cbb6" stroke-width="3" />
+              <path d="M183 125V68m-15 17 15-17 16 17" fill="none" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M190 79c-13 0-17-8-16-15 11 0 16 5 16 15Z" fill="#91a591" />
+            </svg>
+          </template>
+          <template id="scene-clowns-stage">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#f0eee6" />
+              <path d="M14 0h30v160H14Zm182 0h30v160h-30Z" fill="#b98578" />
+              <path d="M44 0h152v104H44Z" fill="#e8d8c8" />
+              <path d="M44 104h152v56H44Z" fill="#d1dfd0" />
+              <circle cx="121" cy="53" r="21" fill="#f3d9bd" />
+              <path d="m101 39 20-23 20 23Z" fill="#839985" />
+              <circle cx="121" cy="16" r="5" fill="#e1b987" />
+              <circle cx="113" cy="52" r="2" fill="#536d58" /><circle cx="129" cy="52" r="2" fill="#536d58" />
+              <path d="M113 63c5 4 11 4 16 0" fill="none" stroke="#b76e64" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M95 91c7-8 16-12 26-12s19 4 26 12v13H95Z" fill="#91a591" />
+              <path d="M0 139h240" stroke="#b9c8b7" stroke-width="4" />
+            </svg>
+          </template>
+          <template id="scene-clowns-seat">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#f0eee6" />
+              <path d="M22 18h196v79H22Z" fill="#eaded1" />
+              <path d="M22 97h196v63H22Z" fill="#d8e2d4" />
+              <path d="M36 48h39v42H36Zm62-13h43v55H98Zm69 13h38v42h-38Z" fill="#d3b9a2" />
+              <path d="M36 90h39v22H36Zm62 0h43v22H98Zm69 0h38v22h-38Z" fill="#819985" />
+              <path d="M52 111v16m24-16v16m36-16v16m27-16v16m36-16v16m22-16v16" stroke="#647d6b" stroke-width="4" />
+              <circle cx="187" cy="34" r="9" fill="#efd5a8" />
+              <path d="M0 143h240" stroke="#b9c8b7" stroke-width="4" />
+            </svg>
+          </template>
+          <template id="scene-clowns-lobby">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eff2e9" />
+              <rect x="26" y="19" width="67" height="99" rx="5" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M59 20v96M27 66h65" stroke="#fff" stroke-width="4" />
+              <circle cx="180" cy="34" r="12" fill="#efd5a8" />
+              <path d="M118 91h61c9 0 15 7 15 16v16h-76c-8 0-13-6-13-13v-5c0-8 5-14 13-14Z" fill="#819985" />
+              <path d="M126 122v18m54-18v18m-54 0h54" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
+              <path d="M0 145h240" stroke="#c3d0c0" stroke-width="4" />
+              <path d="M197 61h21v46h-21Z" fill="#d3b9a2" />
+              <circle cx="207" cy="82" r="3" fill="#f8f9f4" />
+            </svg>
+          </template>
+          <template id="scene-clowns-pause">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#eff2e9" />
+              <path d="M28 19h58v99H28Z" fill="#dce9df" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M57 21v95M29 66h56" stroke="#fff" stroke-width="4" />
+              <path d="M132 100h54c9 0 14 6 14 14v12h-68c-7 0-11-5-11-11v-4c0-6 4-11 11-11Z" fill="#91a591" />
+              <path d="M139 126v13m48-13v13m-48 0h48" stroke="#718a77" stroke-width="4" stroke-linecap="round" />
+              <path d="M207 49h17v57h-17Z" fill="#c69784" />
+              <circle cx="215" cy="78" r="3" fill="#f8f9f4" />
+              <path d="M17 146h207" stroke="#c3d0c0" stroke-width="4" />
+            </svg>
+          </template>
+          <template id="scene-darkness-room">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf1e8" />
+              <path d="M0 0h240v120H0Z" fill="#f7f7ef" />
+              <path d="M0 120h240v40H0Z" fill="#dce5d8" />
+              <rect x="25" y="18" width="72" height="70" rx="5" fill="#667a70" stroke="#a8b8a4" stroke-width="4" />
+              <circle cx="73" cy="43" r="12" fill="#f1dfb7" /><circle cx="79" cy="37" r="11" fill="#667a70" />
+              <path d="M61 20v66M27 53h68" stroke="#d4dfd2" stroke-width="3" />
+              <path d="M133 120V79h65v41m-54-20h43" fill="#e8eee5" stroke="#b5c3b2" stroke-width="3" />
+              <path d="M107 112h22m-19 0 3-21h10l3 21m-20 0v5h24v-5" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M111 90c0-7 5-12 12-12s12 5 12 12Z" fill="#ecd7ad" />
+            </svg>
+          </template>
+          <template id="scene-darkness-cozy">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#f2f2e9" />
+              <path d="M0 0h240v119H0Z" fill="#faf9f2" />
+              <path d="M0 119h240v41H0Z" fill="#dce5d8" />
+              <rect x="28" y="18" width="65" height="66" rx="5" fill="#52665f" stroke="#a8b8a4" stroke-width="3" />
+              <circle cx="73" cy="42" r="11" fill="#f1dfb7" /><circle cx="78" cy="36" r="10" fill="#52665f" />
+              <path d="M61 19v64M29 51h63" stroke="#d4dfd2" stroke-width="3" />
+              <path d="M119 120V84h80v36m-66-18h52" fill="#e8eee5" stroke="#b5c3b2" stroke-width="3" />
+              <path d="M111 111h22m-19 0 3-23h10l3 23m-20 0v5h24v-5" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M113 88c0-8 5-13 13-13s13 5 13 13Z" fill="#ecd7ad" opacity=".85" />
+              <rect x="149" y="99" width="24" height="19" rx="3" fill="#c5d3c1" />
+              <path d="M153 104h16m-16 5h13" stroke="#819985" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </template>
+          <template id="scene-darkness-nightlight">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#e9eee7" />
+              <path d="M0 0h240v117H0Z" fill="#f4f4ec" />
+              <path d="M0 117h240v43H0Z" fill="#dce5d8" />
+              <path d="M32 108h176v30H32Z" fill="#819985" />
+              <path d="M44 92h151v19H44Z" fill="#aebfae" />
+              <path d="M53 88c0-16 13-28 31-28h63c18 0 31 12 31 28v8H53Z" fill="#f8f9f4" />
+              <rect x="63" y="92" width="46" height="17" rx="5" fill="#e8d9c6" />
+              <path d="M42 138v11m156-11v11" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
+              <path d="M24 143h192" stroke="#b9c8b7" stroke-width="3" />
+              <path d="M163 48h23m-20 0 3-22h13l3 22m-22 0v5h25v-5" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M165 25c0-7 5-11 12-11s12 4 12 11Z" fill="#efd5a8" opacity=".85" />
+              <circle cx="111" cy="39" r="3" fill="#e4c99d" /><circle cx="133" cy="28" r="2.5" fill="#e4c99d" />
+            </svg>
+          </template>
+          <template id="scene-darkness-pause">
+            <svg viewBox="0 0 240 160" aria-hidden="true">
+              <rect width="240" height="160" rx="18" fill="#edf1e8" />
+              <path d="M0 0h240v119H0Z" fill="#f7f7ef" />
+              <path d="M0 119h240v41H0Z" fill="#dce5d8" />
+              <rect x="29" y="19" width="66" height="65" rx="5" fill="#60746b" stroke="#a8b8a4" stroke-width="3" />
+              <path d="M62 20v63M30 51h64" stroke="#d4dfd2" stroke-width="3" />
+              <path d="M136 118V85h65v33m-53-16h41" fill="#e8eee5" stroke="#b5c3b2" stroke-width="3" />
+              <path d="M109 111h23m-20 0 3-22h11l3 22m-20 0v5h24v-5" fill="none" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <path d="M111 89c0-7 5-12 12-12s12 5 12 12Z" fill="#efd5a8" />
+              <circle cx="183" cy="41" r="10" fill="#efd5a8" />
+              <path d="M0 140h240" stroke="#c3d0c0" stroke-width="3" />
+            </svg>
+          </template>
+
+          <div class="interaction-controls">
+            <div class="size-label">
+              <span>Make it smaller</span>
+              <span id="size-value">Friendly size</span>
+            </div>
+            <input id="size-slider" type="range" min="40" max="100" value="78" aria-label="Adjust fear object size" />
+            <div class="breathing-row">
+              <button class="calm-button" id="calm-button" type="button">
+                <span class="calm-icon">◉</span>
+                <span id="calm-text">Take a calm breath</span>
+              </button>
+            </div>
+          </div>
+          <section class="roleplay" id="practice-roleplay" aria-labelledby="roleplay-heading" aria-live="polite">
+            <div class="roleplay-topline">
+              <div class="card-label">GENTLE PRACTICE SCENE</div>
+              <div class="roleplay-controls">
+                <a class="home-button" href="./" aria-label="Back to home">
+                  <span aria-hidden="true">←</span> Home
+                </a>
+                <button class="roleplay-pause" id="roleplay-pause" type="button" aria-pressed="false">Pause</button>
+              </div>
+            </div>
+            <div class="roleplay-scene">
+              <div class="roleplay-illustration">
+                <span class="roleplay-view-tag" id="roleplay-view-tag" aria-hidden="true">YOUR POV</span>
+                <div class="roleplay-image" id="roleplay-illustration" role="img" aria-label="Illustration of the practice scene"></div>
+              </div>
+              <div class="roleplay-copy">
+                <h3 id="roleplay-heading">A little visitor at home</h3>
+                <div class="roleplay-step" id="roleplay-step">SCENE 1 · ARRIVAL</div>
+                <p class="roleplay-text" id="roleplay-text"></p>
+              </div>
+            </div>
+            <div class="roleplay-actions" id="roleplay-actions"></div>
+            <button class="roleplay-end" id="roleplay-end" type="button">End this scene</button>
+            <p class="roleplay-safety" id="roleplay-safety"></p>
+          </section>
+        </div>
+
+        <aside class="insights">
+          <article class="fact-card">
+            <div class="card-label"><span>✦</span> DID YOU KNOW?</div>
+            <p id="fact-text">Most spiders are harmless and would rather run away from you than come closer.</p>
+            <div class="fact-detail">
+              <span class="fact-icon" id="fact-icon">🕸️</span>
+              <span id="fact-detail">A tiny, eight-legged neighbor</span>
+            </div>
+          </article>
+
+          <article class="prevalence-card">
+            <div class="card-label">RESEARCH SNAPSHOT</div>
+            <h3 id="prevalence-title">Fear of spiders</h3>
+            <div class="prevalence-chart" id="prevalence-chart" role="img" aria-label="Published prevalence estimate">
+              <div class="prevalence-track">
+                <span class="prevalence-fill" id="prevalence-fill"></span>
+              </div>
+              <strong id="prevalence-value">2.7–6.1%</strong>
+            </div>
+            <div class="prevalence-axis" aria-hidden="true">
+              <span>0%</span><span>15%</span><span>30%</span>
+            </div>
+            <p class="prevalence-context" id="prevalence-context"></p>
+            <a class="prevalence-source" id="prevalence-source" target="_blank" rel="noopener noreferrer"></a>
+            <p class="prevalence-caveat" id="prevalence-caveat">Published estimates vary by study and definition; they are not worldwide rates.</p>
+          </article>
+        </aside>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

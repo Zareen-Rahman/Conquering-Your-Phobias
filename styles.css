@@ -1,0 +1,627 @@
+:root {
+  --ink: #26312c;
+  --muted: #718077;
+  --cream: #f4f5ef;
+  --paper: #fafbf7;
+  --sage: #dfe7d8;
+  --green: #6e8e76;
+  --deep-green: #4d6856;
+  --peach: #efbd8d;
+  --line: #dde3d8;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 30%, rgba(221, 229, 213, .55), transparent 24rem),
+    linear-gradient(135deg, #f7f8f3 0%, #f1f4ec 100%);
+  font-family: "DM Sans", sans-serif;
+}
+body.roleplay-open { overflow: hidden; }
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-bottom: 42px;
+}
+.app-shell.landing {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.topbar {
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(125, 145, 131, .14);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: "DM Serif Display", serif;
+  font-size: 20px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: #67816e;
+  background: #e3eadf;
+}
+.brand-mark svg { width: 24px; }
+
+.top-actions { display: flex; align-items: center; gap: 18px; }
+.streak { color: #718077; font-size: 13px; font-weight: 600; }
+.streak span { color: #bf9467; margin-right: 5px; }
+.profile-button {
+  width: 38px; height: 38px;
+  border: 1px solid #d4dccf;
+  border-radius: 50%;
+  color: #fff;
+  background: #7d947f;
+  font-size: 12px;
+  font-weight: 700;
+}
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid #d4dccf;
+  border-radius: 18px;
+  color: #68786d;
+  background: rgba(255,255,255,.55);
+  font-size: 11px;
+  font-weight: 600;
+}
+.theme-toggle:hover { background: #fff; }
+.theme-toggle-icon { font-size: 15px; }
+
+.hero {
+  text-align: center;
+  padding: 44px 0 28px;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.app-shell.landing .hero {
+  display: flex;
+  min-height: calc(100vh - 84px);
+  min-height: calc(100svh - 84px);
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+.loading-screen {
+  display: grid;
+  min-height: calc(100vh - 84px);
+  min-height: calc(100svh - 84px);
+  flex: 1;
+  place-items: center;
+  text-align: center;
+}
+.loading-content { display: flex; flex-direction: column; align-items: center; padding: 24px; }
+.loading-orbit {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 26px;
+  border: 2px solid #dfe7d8;
+  border-top-color: #718977;
+  border-radius: 50%;
+  animation: loading-spin 1.15s linear infinite;
+}
+.loading-orbit span {
+  position: absolute;
+  top: 8px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d7a982;
+}
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+.loading-content h1 {
+  margin: 12px 0 8px;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 400;
+}
+.loading-content p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.eyebrow {
+  color: #91a191;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: .22em;
+}
+
+.hero h1 {
+  margin: 12px 0 8px;
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(38px, 4.4vw, 58px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+.hero-copy { margin: 0; color: var(--muted); font-size: 14px; }
+
+.search-wrap {
+  position: relative;
+  width: min(610px, 100%);
+  height: 62px;
+  margin: 24px auto 14px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #d9dfd3;
+  border-radius: 16px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 12px 36px rgba(79, 97, 82, .07);
+}
+.search-wrap:focus-within { border-color: #9caf9e; box-shadow: 0 12px 36px rgba(79,97,82,.12); }
+.search-icon { width: 20px; margin-left: 20px; color: #94a294; }
+.search-wrap input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0 16px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 15px;
+}
+.search-wrap input::placeholder { color: #abb4aa; }
+.go-button {
+  width: 46px; height: 46px;
+  margin-right: 8px;
+  border: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #718977;
+  transition: transform .15s ease, background .15s ease;
+}
+.go-button:hover { background: #5e7867; transform: translateX(2px); }
+.go-button svg { width: 20px; }
+
+.suggestions { display: flex; justify-content: center; gap: 8px; }
+.suggestions button {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #dde3d8;
+  border-radius: 18px;
+  color: #68786d;
+  background: rgba(255,255,255,.45);
+  font-size: 12px;
+}
+.suggestions button span { margin-right: 4px; color: #7b927d; }
+.suggestions button:hover { border-color: #b7c4b4; background: #fff; }
+
+.experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, .88fr);
+  gap: 18px;
+  animation: reveal .55s ease both;
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(8px); } }
+
+.fear-panel, .fact-card, .prevalence-card {
+  border: 1px solid rgba(205, 215, 201, .85);
+  background: rgba(250,251,247,.92);
+  box-shadow: 0 14px 38px rgba(73, 92, 77, .055);
+}
+.fear-panel {
+  min-height: 480px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.panel-heading {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px;
+  border-bottom: 1px solid #edf0e8;
+}
+.eyebrow.dark { color: #9aa598; }
+.panel-heading h2 {
+  margin: 7px 0 0;
+  font-family: "DM Serif Display", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+.panel-actions { display: flex; align-items: center; gap: 10px; }
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 11px;
+  border: 1px solid #dde4d8;
+  border-radius: 20px;
+  color: #718477;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-button:hover { border-color: #b7c4b4; color: #4d6856; }
+.sound-button {
+  width: 40px; height: 40px;
+  border: 1px solid #dde4d8;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #829184;
+  background: #fff;
+}
+.sound-button svg { width: 18px; }
+.sound-button.muted .sound-waves { opacity: .2; }
+
+.interaction-stage {
+  position: relative;
+  height: 272px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(226,234,219,.9) 0 5rem, transparent 10rem),
+    linear-gradient(145deg, #f7f9f3, #edf2e8);
+}
+.interaction-stage::before, .interaction-stage::after {
+  content: "";
+  position: absolute;
+  width: 230px; height: 230px;
+  border: 1px solid rgba(169, 183, 168, .18);
+  border-radius: 50%;
+}
+.interaction-stage::after { width: 320px; height: 320px; }
+.float-dot { position: absolute; border-radius: 50%; background: #ccd8c6; opacity: .7; }
+.dot-one { width: 5px; height: 5px; left: 22%; top: 24%; }
+.dot-two { width: 7px; height: 7px; right: 20%; top: 33%; }
+.dot-three { width: 4px; height: 4px; right: 31%; bottom: 18%; }
+
+.fear-art {
+  --size: .78;
+  position: relative;
+  z-index: 2;
+  width: 138px; height: 138px;
+  transform: scale(var(--size));
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  filter: drop-shadow(0 15px 12px rgba(87,107,89,.12));
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 50% { translate: 0 -7px; } }
+.fear-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.spider-legs {
+  fill: none;
+  stroke: #607966;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.spider-legs .leg-highlight {
+  stroke: #a4b5a0;
+  stroke-width: 1.5;
+  opacity: .8;
+}
+.spider-abdomen {
+  fill: url("#spider-shell");
+  stroke: #5e7765;
+  stroke-width: 1.5;
+}
+.abdomen-mark {
+  fill: none;
+  stroke: #c1ceb9;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: .55;
+}
+.spider-cephalothorax {
+  fill: url("#spider-head");
+  stroke: #5e7765;
+  stroke-width: 1.5;
+}
+.shell-shine {
+  fill: none;
+  stroke: #c6d2c0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: .65;
+}
+
+.interaction-controls { height: 116px; padding: 18px 26px 12px; }
+.size-label { display: flex; justify-content: space-between; color: #7f8d81; font-size: 11px; }
+#size-value { color: #647969; font-weight: 700; }
+.interaction-controls input {
+  width: 100%; height: 4px;
+  margin: 14px 0 10px;
+  accent-color: #829985;
+}
+.roleplay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: clamp(18px, 3vh, 36px) clamp(18px, 5vw, 72px);
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  border: 0;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(221, 229, 213, .7), transparent 28rem),
+    linear-gradient(135deg, #f7f8f3 0%, #f1f4ec 100%);
+}
+.roleplay[hidden] { display: none; }
+.roleplay-topline { width: min(100%, 1000px); min-height: 44px; display: flex; align-items: center; justify-content: space-between; margin: 0 auto; }
+.roleplay-controls { display: flex; align-items: center; gap: 18px; }
+.roleplay-scene {
+  display: grid;
+  width: min(100%, 1000px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+  align-items: center;
+  flex: 0 0 auto;
+  gap: clamp(24px, 4vw, 64px);
+  margin: 14px auto 10px;
+}
+.roleplay-illustration {
+  position: relative;
+  width: 100%;
+  height: min(34vh, 360px);
+  min-height: 220px;
+  overflow: hidden;
+  border: 1px solid #e3e9df;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #f3f6ef, #e9f0e6);
+}
+.roleplay-image, .roleplay-image svg { display: block; width: 100%; height: 100%; }
+.roleplay-view-tag {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 10px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 9px;
+  color: #425b49;
+  background: rgba(250,251,247,.96);
+  box-shadow: 0 2px 8px rgba(45, 63, 48, .12);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.roleplay-pause, .roleplay-end {
+  padding: 0;
+  border: 0;
+  color: #78897a;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+}
+.roleplay-pause:hover, .roleplay-end:hover { color: #4d6856; }
+.roleplay h3 { margin: 0 0 10px; font-family: "DM Serif Display", serif; font-size: clamp(22px, 2.2vw, 32px); font-weight: 400; }
+.roleplay-step { color: #98a597; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+.roleplay-text { max-width: 520px; margin: 14px 0 0; color: #6f7e72; font-size: clamp(14px, 1.5vw, 18px); line-height: 1.55; }
+.roleplay-actions { width: min(100%, 1000px); display: flex; flex-wrap: wrap; gap: 8px; margin: 0 auto; }
+.roleplay-choice {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #dce4d8;
+  border-radius: 11px;
+  color: #5e7564;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: left;
+}
+.roleplay-choice:first-child { border-color: #718977; color: white; background: #718977; }
+.roleplay-choice:hover { filter: brightness(.97); }
+.roleplay-safety { width: min(100%, 1000px); margin: 12px auto 0; color: #9aa59a; font-size: 9px; line-height: 1.45; }
+.breathing-row { display: flex; justify-content: center; }
+.calm-button {
+  display: flex; align-items: center; gap: 8px;
+  height: 34px;
+  border: 0;
+  color: #687b6c;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+}
+.calm-icon { font-size: 16px; color: #91a392; }
+.calm-button.active .calm-icon { animation: breathe 4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.8); opacity: .55; } }
+
+.insights { display: grid; grid-template-rows: 1fr auto; gap: 12px; }
+.fact-card, .prevalence-card { border-radius: 18px; }
+.fact-card { padding: 22px 24px; }
+.card-label {
+  color: #9ba69a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.card-label span { color: #c79e72; margin-right: 5px; }
+.fact-card > p {
+  margin: 18px 0 16px;
+  max-width: 300px;
+  font-family: "DM Serif Display", serif;
+  font-size: 21px;
+  line-height: 1.28;
+}
+.fact-detail {
+  display: flex; align-items: center; gap: 9px;
+  color: #89958a;
+  font-size: 11px;
+}
+.fact-icon {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: #eef2e9;
+  font-size: 15px;
+}
+.prevalence-card { padding: 18px 20px; }
+.prevalence-card h3 { margin: 8px 0 16px; color: #59685d; font-size: 14px; }
+.prevalence-chart { display: flex; align-items: center; gap: 10px; }
+.prevalence-chart[hidden] { display: none; }
+.prevalence-track {
+  position: relative;
+  height: 12px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 7px;
+  background: repeating-linear-gradient(to right, #edf1e9 0, #edf1e9 calc(50% - 1px), #dfe6dc calc(50% - 1px), #dfe6dc 50%);
+}
+.prevalence-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 3px;
+  border-radius: 7px;
+  background: #819985;
+}
+.prevalence-chart strong { min-width: 62px; color: #4e6254; font-size: 12px; text-align: right; }
+.prevalence-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 72px 0 0;
+  color: #a0aaa0;
+  font-size: 9px;
+}
+.prevalence-context { margin: 15px 0 6px; color: #748176; font-size: 11px; line-height: 1.45; }
+.prevalence-source { color: #657f6c; font-size: 10px; text-decoration: underline; text-underline-offset: 2px; }
+.prevalence-source:hover { color: #415e49; }
+.prevalence-caveat { margin: 8px 0 0; color: #99a398; font-size: 9px; line-height: 1.4; }
+
+.sr-only {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+@media (max-width: 900px) {
+  .app-shell { width: min(700px, calc(100% - 32px)); }
+  .experience { grid-template-columns: 1fr; }
+  .insights { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .fact-card { grid-column: 1 / -1; }
+  .prevalence-card { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .app-shell { width: calc(100% - 24px); }
+  .topbar { height: 68px; }
+  .app-shell.landing .hero, .loading-screen {
+    min-height: calc(100vh - 68px);
+    min-height: calc(100svh - 68px);
+  }
+  .streak { display: none; }
+  .hero { padding: 34px 0 22px; }
+  .hero h1 { font-size: 42px; }
+  .suggestions { overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
+  .suggestions button { flex: 0 0 auto; }
+  .fear-panel { min-height: 450px; }
+  .interaction-stage { height: 250px; }
+  .insights { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .fact-card { grid-column: auto; }
+  .prevalence-card { grid-column: auto; }
+  .top-actions { gap: 10px; }
+  .theme-toggle { width: 36px; justify-content: center; padding: 0; }
+  .theme-toggle-label { display: none; }
+  .roleplay { padding: 12px 16px max(16px, env(safe-area-inset-bottom)); }
+  .roleplay-scene { grid-template-columns: 1fr; gap: 14px; }
+  .roleplay-illustration { width: 100%; height: 24vh; min-height: 170px; margin: 0 auto; border-radius: 18px; }
+  .roleplay h3 { font-size: 22px; }
+  .roleplay-text { font-size: 14px; }
+  .roleplay-actions { margin-bottom: 8px; }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e4eae4;
+  --muted: #aab8ad;
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 18% 30%, rgba(68, 87, 72, .4), transparent 24rem),
+    linear-gradient(135deg, #1d2721 0%, #171f1a 100%);
+}
+html[data-theme="dark"] .topbar { border-bottom-color: rgba(190, 207, 190, .12); }
+html[data-theme="dark"] .brand-mark { color: #b6c8b6; background: #344238; }
+html[data-theme="dark"] .theme-toggle { border-color: #46564a; color: #d3ded4; background: #29352d; }
+html[data-theme="dark"] .theme-toggle:hover { background: #344238; }
+html[data-theme="dark"] .profile-button { border-color: #526353; background: #526b57; }
+html[data-theme="dark"] .loading-orbit { border-color: #3a4a3d; border-top-color: #9ab19a; }
+html[data-theme="dark"] .eyebrow { color: #9baa9c; }
+html[data-theme="dark"] .search-wrap { border-color: #46554a; background: rgba(35, 46, 38, .92); }
+html[data-theme="dark"] .search-wrap input::placeholder { color: #89978b; }
+html[data-theme="dark"] .suggestions button { border-color: #435147; color: #c1cec2; background: rgba(40, 53, 44, .75); }
+html[data-theme="dark"] .suggestions button:hover { border-color: #687d6b; background: #344238; }
+html[data-theme="dark"] .fear-panel,
+html[data-theme="dark"] .fact-card,
+html[data-theme="dark"] .prevalence-card {
+  border-color: #3b493e;
+  background: rgba(34, 44, 37, .96);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .14);
+}
+html[data-theme="dark"] .panel-heading { border-bottom-color: #3a473c; }
+html[data-theme="dark"] .home-button { border-color: #435147; color: #c4d2c5; background: #29352d; }
+html[data-theme="dark"] .home-button:hover { border-color: #687d6b; color: #e4eee5; background: #344238; }
+html[data-theme="dark"] .sound-button { border-color: #435147; color: #c4d2c5; background: #29352d; }
+html[data-theme="dark"] .interaction-stage { background: radial-gradient(circle at 50% 52%, rgba(65, 82, 67, .7) 0 5rem, transparent 10rem), linear-gradient(145deg, #29362d, #202b23); }
+html[data-theme="dark"] #size-value { color: #bfd0c0; }
+html[data-theme="dark"] .size-label,
+html[data-theme="dark"] .calm-button,
+html[data-theme="dark"] .fact-detail,
+html[data-theme="dark"] .prevalence-context,
+html[data-theme="dark"] .roleplay-text { color: #b5c2b6; }
+html[data-theme="dark"] .calm-icon,
+html[data-theme="dark"] .roleplay-step,
+html[data-theme="dark"] .card-label,
+html[data-theme="dark"] .prevalence-axis,
+html[data-theme="dark"] .prevalence-caveat,
+html[data-theme="dark"] .roleplay-safety { color: #98a99a; }
+html[data-theme="dark"] .fact-icon { background: #344238; }
+html[data-theme="dark"] .prevalence-card h3,
+html[data-theme="dark"] .prevalence-chart strong { color: #d3ded4; }
+html[data-theme="dark"] .prevalence-track { background: repeating-linear-gradient(to right, #334137 0, #334137 calc(50% - 1px), #26332a calc(50% - 1px), #26332a 50%); }
+html[data-theme="dark"] .prevalence-source { color: #a8c0aa; }
+html[data-theme="dark"] .roleplay {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(68, 87, 72, .4), transparent 28rem),
+    linear-gradient(135deg, #1d2721 0%, #171f1a 100%);
+}
+html[data-theme="dark"] .roleplay-illustration { border-color: #3e4d41; background: linear-gradient(145deg, #2b382e, #222d25); }
+html[data-theme="dark"] .roleplay-view-tag { border-color: rgba(210, 225, 210, .24); color: #d0ddd1; background: rgba(35, 47, 38, .96); }
+html[data-theme="dark"] .roleplay-pause,
+html[data-theme="dark"] .roleplay-end { color: #b3c4b5; }
+html[data-theme="dark"] .roleplay-choice { border-color: #46574a; color: #d2ded3; background: #29362d; }
+html[data-theme="dark"] .roleplay-choice:first-child { border-color: #77937b; color: #fff; background: #607d65; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-orbit { animation: none; }
+}
