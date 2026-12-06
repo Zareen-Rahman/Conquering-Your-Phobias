@@ -385,19 +385,18 @@
                   <g transform="translate(14 0)">
                   <path d="M94 15h52v60H94Z" fill="#9bcde1" />
                   <path d="M94 61c12-5 22 2 32-2s15 2 24-2v31H94Z" fill="#9aa8a6" />
+                  <g fill="none" stroke="#eaf5f5" stroke-width="1.2" stroke-linecap="round" opacity=".9">
+                    <path d="M100 29h7" />
+                    <path d="M116 39h9" />
+                    <path d="M130 27h6" />
+                  </g>
                   </g>
                 </g>
               </g>
               <g clip-path="url(#airplane-window-view)" data-flight-scene="scene-flying-seat" display="none">
                 <g transform="translate(-190.88 -25.6) scale(2.32 2.64)">
                   <g transform="translate(14 0)">
-                  <path d="M94 15h52v60H94Z" fill="#7fc4e5" />
-                  <path d="M99 38c0-1.5 1.2-2.5 2.8-2.5.7-2 3.7-2.7 5.2-.8 1.7-.5 3.2.6 3.2 2.2H99Z" fill="#f7fbfa" />
-                  <path d="M126 33c0-1.3 1.1-2.3 2.5-2.3.8-1.8 3.4-2.4 4.8-.7 1.5-.5 2.9.5 2.9 2H126Z" fill="#f7fbfa" />
-                  <path d="M93 58c10-9 20-8 30 0s17 8 26-1v30H93Z" fill="#e7f2ef" />
-                  <path d="M120 31c-1.5 0-2.5 1.8-2.5 4v6l-7.5 4c-.8.4-.7 1.3.2 1.5l7.3-1v8l-3.2 3c-.7.7.1 1.5.8 1.2l4.9-2.4 4.9 2.4c.7.3 1.5-.5.8-1.2l-3.2-3v-8l7.3 1c.9-.2 1-1.1.2-1.5l-7.5-4v-6c0-2.2-1-4-2.5-4Z" fill="#f5f7f5" stroke="#71858b" stroke-width=".8" stroke-linejoin="round" />
-                  <ellipse cx="115.7" cy="44.7" rx="1.1" ry="2.1" fill="#71858b" />
-                  <ellipse cx="124.3" cy="44.7" rx="1.1" ry="2.1" fill="#71858b" />
+                  <rect x="94" y="15" width="52" height="75" fill="#9bcde1" />
                   </g>
                 </g>
               </g>
@@ -646,44 +645,36 @@
           </template>
           <template id="scene-flying-seat">
             <svg viewBox="0 0 240 160" aria-hidden="true">
-              <defs>
-                <clipPath id="takeoff-window-clip"><rect x="139" y="18" width="72" height="91" rx="28" /></clipPath>
-              </defs>
-              <rect width="240" height="160" rx="18" fill="#eef3e9" />
-              <path d="M0 0h240v160H0Z" fill="#f5f7f1" />
-              <rect x="139" y="18" width="72" height="91" rx="28" fill="#d8e9e9" stroke="#819985" stroke-width="4" />
-              <g clip-path="url(#takeoff-window-clip)">
-                <path d="M176 21v85m-34-43h66" stroke="#fff" stroke-width="5" />
-                <path d="M143 81c13-12 25-12 34 0s18 11 31-1v22h-65Z" fill="#c1d5ca" />
-                <path d="m148 77 19-13 23-5-11 13 24 10-2 5-30-7-16 12Z" fill="#fff" stroke="#8fa99b" stroke-width="2" stroke-linejoin="round" />
+              <rect width="240" height="160" rx="18" fill="#9bcde1" />
+              <path d="M18 42c0-7 6-12 13-12 4-9 16-8 19 1 7-1 12 3 12 9H18Zm162-18c0-6 5-10 11-10 4-8 15-7 18 2 6-1 10 3 10 8h-39Zm-43 28c0-5 4-9 9-9 3-7 12-6 14 1 5-1 8 2 8 6h-31Z" fill="#fff" opacity=".95" />
+              <g transform="translate(-240 -67) scale(3)">
+                <path d="M120 31c-1.5 0-2.5 1.8-2.5 4v6l-7.5 4c-.8.4-.7 1.3.2 1.5l7.3-1v8l-3.2 3c-.7.7.1 1.5.8 1.2l4.9-2.4 4.9 2.4c.7.3 1.5-.5.8-1.2l-3.2-3v-8l7.3 1c.9-.2 1-1.1.2-1.5l-7.5-4v-6c0-2.2-1-4-2.5-4Z" fill="#f5f7f5" stroke="#71858b" stroke-width="1.1" stroke-linejoin="round" />
+                <ellipse cx="115.7" cy="44.7" rx="1.1" ry="2.1" fill="#71858b" />
+                <ellipse cx="124.3" cy="44.7" rx="1.1" ry="2.1" fill="#71858b" />
               </g>
-              <rect x="139" y="18" width="72" height="91" rx="28" fill="none" stroke="#819985" stroke-width="4" />
-              <path d="M0 127h240" stroke="#c3d0c0" stroke-width="4" />
-              <path d="M28 100h54c10 0 16 7 16 17v12H28c-8 0-13-6-13-13v-3c0-7 5-13 13-13Zm9-38h34c10 0 16 7 16 17v20H37Z" fill="#819985" />
-              <path d="M39 128v17m47-17v17m-47 0h47" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
-              <circle cx="68" cy="53" r="11" fill="#e9c7a6" />
-              <path d="M116 88h13m-13 8h8" stroke="#9cab9b" stroke-width="3" stroke-linecap="round" />
+              <path d="M0 137c18-12 34-12 50 0 15-10 31-10 47 1 18-13 38-13 57 0 19-11 38-11 86 0v22H0Z" fill="#edf3f1" />
+              <path d="M30 150c11-9 22-9 34 0m48-13c14-11 28-11 43 0m38-3c9-7 18-7 28 0" fill="none" stroke="#d1dfda" stroke-width="5" stroke-linecap="round" />
             </svg>
           </template>
           <template id="scene-flying-lounge">
             <svg viewBox="0 0 240 160" aria-hidden="true">
-              <defs>
-                <clipPath id="anchor-window-clip"><rect x="145" y="17" width="65" height="75" rx="27" /></clipPath>
-              </defs>
               <rect width="240" height="160" rx="18" fill="#edf3e9" />
-              <rect x="145" y="17" width="65" height="75" rx="27" fill="#d9e8e4" stroke="#819985" stroke-width="4" />
-              <g clip-path="url(#anchor-window-clip)">
-                <path d="M177 20v69m-29-35h59" stroke="#fff" stroke-width="4" />
-                <path d="M149 63c11-13 22-13 31 0s18 10 26-2v24h-57Z" fill="#c6d6c3" />
-              </g>
-              <rect x="145" y="17" width="65" height="75" rx="27" fill="none" stroke="#819985" stroke-width="4" />
+              <path d="M0 0h240v104H0Z" fill="#f7f8f3" />
+              <path d="M0 146h240" stroke="#c3d0c0" stroke-width="4" />
+              <path d="M166 24h48c8 0 13 6 13 14v104h-61Z" fill="#aebfae" />
+              <path d="M176 34h28m-28 7h28" stroke="#dce5d8" stroke-width="3" stroke-linecap="round" />
+              <path d="M166 82h61v10h-61Z" fill="#819985" />
+              <path d="M170 92v18m53-18v18" stroke="#718a77" stroke-width="3" stroke-linecap="round" />
+              <rect x="119" y="86" width="80" height="8" rx="3" fill="#f8f6ec" stroke="#829985" stroke-width="2" />
+              <path d="M126 94v14m66-14v14" stroke="#829985" stroke-width="3" stroke-linecap="round" />
+              <path d="M138 83V67c0-3 2-5 5-5h32c3 0 5 2 5 5v16Z" fill="#fffdf7" stroke="#91a591" stroke-width="2" stroke-linejoin="round" />
+              <path d="M160 63v20m-16-13 13 3m-12 2 12 3m7-8 12-3m-12 8 12-3" fill="none" stroke="#b9c8b7" stroke-width="1.5" stroke-linecap="round" />
+              <g transform="translate(-12 0)">
               <path d="M26 91h59c10 0 16 7 16 17v18H26c-8 0-13-6-13-13v-8c0-8 5-14 13-14Z" fill="#819985" />
               <path d="M27 125v17m61-17v17" stroke="#647d6b" stroke-width="5" stroke-linecap="round" />
               <circle cx="119" cy="94" r="10" fill="#e9c7a6" />
               <path d="M105 127v-18c0-8 6-13 14-13s14 5 14 13v18Z" fill="#aebfae" />
-              <path d="M18 146h205" stroke="#c3d0c0" stroke-width="4" />
-              <path d="M137 102h19v18h-10c-3-5-6-7-9-7Zm19 0h8v18h-8" fill="#f8f6ec" stroke="#829985" stroke-width="2" stroke-linejoin="round" />
-              <path d="M140 106h11m-11 5h11m7-5h5m-5 5h5" stroke="#bdcbb9" stroke-width="1.5" />
+              </g>
             </svg>
           </template>
           <template id="scene-flying-turbulence">
@@ -986,6 +977,6 @@
         </aside>
       </section>
     </main>
-    <script src="app.js"></script>
+    <script src="app.js?v=10"></script>
   </body>
 </html>

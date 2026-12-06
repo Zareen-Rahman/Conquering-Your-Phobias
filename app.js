@@ -254,34 +254,42 @@ const roleplayScenarios = {
         text: "The cabin door is closed, and the plane begins moving slowly away from the gate. You might notice a low engine sound and gentle movement under your seat. You can focus on the cabin or imagine the next part of the trip.",
         actions: [
           { label: "Imagine taxiing toward the runway", next: 2 },
-          { label: "Focus on familiar things in the cabin", next: 3 }
+          { label: "Focus on familiar things in the cabin", next: 4 }
         ]
       },
       {
-        step: "SCENE 3 · TAKEOFF",
+        step: "SCENE 3 · A FUN FACT",
+        image: "scene-flying-clouds",
+        visualLabel: "DID YOU KNOW?",
+        imageLabel: "A view of soft clouds from an airplane window",
+        text: "Fun fact: Airplane wings are designed to flex a little in flight. That built-in flexibility helps them handle changing forces in the air.",
+        actions: [{ label: "Continue to takeoff", next: 3 }]
+      },
+      {
+        step: "SCENE 4 · TAKEOFF",
         image: "scene-flying-seat",
         visualLabel: "TAKEOFF",
-        imageLabel: "The underside of an airplane above small clouds, seen through the oval window",
+        imageLabel: "A plane flying above soft clouds",
         text: "In your imagination, the plane speeds up and lifts into the air. You may hear a louder engine and feel yourself gently pressed back into the seat. These sensations can feel intense; notice the seat beneath you and remember you can pause this scene.",
-        actions: [{ label: "Continue to cruising", next: 4 }]
+        actions: [{ label: "Continue to cruising", next: 5 }]
       },
       {
-        step: "SCENE 3 · FIND AN ANCHOR",
+        step: "SCENE 4 · FIND AN ANCHOR",
         image: "scene-flying-lounge",
         visualLabel: "FINDING AN ANCHOR",
-        imageLabel: "An airplane cabin with a seat, tray table, and window",
-        text: "While the plane moves, let your attention rest on something familiar inside the cabin: the shape of the seat, a book in your hands, or a trusted person beside you. You can take this one moment at a time.",
-        actions: [{ label: "Continue to cruising", next: 4 }]
+        imageLabel: "A passenger seated beside a book on an airplane tray table",
+        text: "While the plane moves, let your attention rest on something familiar inside the cabin: the shape of the seat, a book on the fold-down tray, or a trusted person beside you. You can take this one moment at a time.",
+        actions: [{ label: "Continue to cruising", next: 5 }]
       },
       {
-        step: "SCENE 4 · CRUISING",
+        step: "SCENE 5 · CRUISING",
         image: "scene-flying-turbulence",
         visualLabel: "A LITTLE BUMP",
         imageLabel: "A passenger in their seat as the plane cruises above the clouds",
         text: "The plane is now cruising above the clouds. Imagine a small, brief bump, then a return to steady movement. A change in motion can feel unsettling; you can notice your reaction without needing to do anything about it right away.",
         actions: [
-          { label: "Look out at the clouds", next: 5 },
-          { label: "Focus on my seat and breathing", next: 6 }
+          { label: "Look out at the clouds", next: 6 },
+          { label: "Focus on my seat and breathing", next: 7 }
         ]
       },
       {
@@ -544,11 +552,17 @@ function renderRoleplay() {
   const scene = activeScenario.scenes[roleplayIndex];
   const image = scene.image || activeScenario.image;
   if (activeScenario === roleplayScenarios.flying) {
-    const illustration = airplaneCabinIllustration.content.cloneNode(true);
-    const sceneArtwork = illustration.querySelectorAll(`[data-flight-scene="${image}"]`);
-    if (!sceneArtwork.length) throw new Error(`Missing airplane illustration for ${image}`);
-    sceneArtwork.forEach((element) => element.setAttribute("display", "inline"));
-    roleplayIllustration.replaceChildren(illustration);
+    if (image === "scene-flying-seat" || image === "scene-flying-lounge") {
+      const imageTemplate = document.querySelector(`#${image}`);
+      if (!imageTemplate) throw new Error(`Missing flight scene: ${image}`);
+      roleplayIllustration.replaceChildren(imageTemplate.content.cloneNode(true));
+    } else {
+      const illustration = airplaneCabinIllustration.content.cloneNode(true);
+      const sceneArtwork = illustration.querySelectorAll(`[data-flight-scene="${image}"]`);
+      if (!sceneArtwork.length) throw new Error(`Missing airplane illustration for ${image}`);
+      sceneArtwork.forEach((element) => element.setAttribute("display", "inline"));
+      roleplayIllustration.replaceChildren(illustration);
+    }
   } else {
     const imageTemplate = document.querySelector(`#${image}`);
     roleplayIllustration.replaceChildren(imageTemplate.content.cloneNode(true));
